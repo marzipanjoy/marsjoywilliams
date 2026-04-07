@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  /*
+    Piepie is the sitewide display font (Adobe Fonts).
+    After adding your Adobe Fonts kit <link> to Layout.astro,
+    change the first value from "Lilita One" to "piepie".
+  */
+  --font-piepie: "Lilita One", sans-serif;
+  --font-display: "Lilita One", sans-serif; /* same as piepie — whole site */
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  /* Brand palette */
+  --color-pink: #cc77d9;
+  --color-sky: #b0c0f7;
+  --color-navy: #1a1a2e;
+  --color-white: #ffffff;
+  --color-yellow: #f5c842;
+  --color-teal: #3dbcb8;
+  --color-coral: #e05c6e;
+
+  /* Aliases so scaffold pages compile */
+  --color-cream: #f4f0fb;
+  --color-warm: #e8dfc8;
+  --color-earth: #8b6f47;
+  --color-deep: #1a1a2e;
+  --color-sage: #7a8c6e;
+  --color-rust: #cc77d9;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-inner {
+  animation: marquee 22s linear infinite;
+  display: flex;
+  width: max-content;
+}
+.marquee-inner:hover {
+  animation-play-state: paused;
+}

@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Peer Group — Mars Joy Williams">
+  <Nav />
+
+  <main>
+    <!-- Hero -->
+    <section class="bg-deep text-cream py-24 px-6">
+      <div class="max-w-5xl mx-auto">
+        <p class="font-mono text-rust text-sm tracking-widest uppercase mb-4">Community</p>
+        <h1 class="font-display text-5xl md:text-6xl font-bold mb-6 leading-tight">
+          Peer Group
+        </h1>
+        <p class="text-cream/70 max-w-xl text-lg leading-relaxed">
+          A space to practice communication skills, give and receive authentic connection,
+          and grow together in a supportive community.
+        </p>
+      </div>
+    </section>
+
+    <!-- Details -->
+    <section class="max-w-5xl mx-auto px-6 py-24">
+      <div class="grid md:grid-cols-2 gap-16">
+        <div>
+          <h2 class="font-display text-3xl font-bold text-deep mb-6">What to expect</h2>
+          <div class="space-y-4 text-deep/70 leading-relaxed">
+            <p>
+              <!-- Replace with your actual peer group description -->
+              The peer group meets regularly to practice authentic relating, circling, and
+              communication skills in real time with real people.
+            </p>
+            <p>
+              Sessions are facilitated but participant-driven — you bring what's alive for you,
+              and the group meets you there.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="p-6 border border-warm rounded-2xl">
+            <h3 class="font-display text-lg font-bold text-deep mb-1">Format</h3>
+            <p class="text-sm text-deep/60">Online via Zoom · 90 minutes</p>
+          </div>
+          <div class="p-6 border border-warm rounded-2xl">
+            <h3 class="font-display text-lg font-bold text-deep mb-1">Frequency</h3>
+            <p class="text-sm text-deep/60"><!-- Add your schedule e.g. "Every other Sunday" --></p>
+          </div>
+          <div class="p-6 border border-warm rounded-2xl">
+            <h3 class="font-display text-lg font-bold text-deep mb-1">Cost</h3>
+            <p class="text-sm text-deep/60"><!-- Add pricing --></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <a
+          href="/schedule"
+          class="inline-flex px-8 py-3 bg-deep text-cream font-medium rounded-full hover:bg-rust transition-colors"
+        >
+          Join the group →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

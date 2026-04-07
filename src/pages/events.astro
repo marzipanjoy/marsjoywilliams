@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+/*
+  To add events, fill in the array below.
+  href should be your Partiful event link, e.g. https://partiful.com/e/XXXXX
+*/
+const events: {
+  title: string;
+  date: string;
+  time: string;
+  location: string;
+  description: string;
+  href?: string;
+}[] = [
+  // {
+  //   title: 'Circling Intro Session',
+  //   date: 'April 20, 2025',
+  //   time: '3:00 PM – 5:00 PM PT',
+  //   location: 'Online via Zoom',
+  //   description: 'A gentle introduction to the circling practice — no experience required.',
+  //   href: 'https://partiful.com/e/XXXXX',
+  // },
+];
+---
+
+<Layout title="Events — Mars Joy Williams">
+  <!-- Hero with photo background and absolute nav -->
+  <div class="relative">
+    <Nav dark={true} />
+    <div class="relative h-[70vh] min-h-96 overflow-hidden -mt-[72px]">
+      <img
+        src="/images/img_3485.jpg"
+        alt="Upcoming events"
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-navy/20" />
+      <div class="absolute bottom-10 left-8 md:left-16">
+        <h1 class="font-display text-6xl md:text-8xl text-pink leading-none drop-shadow-lg">
+          Upcoming events.
+        </h1>
+      </div>
+    </div>
+  </div>
+
+  <!-- Events list — dark navy section -->
+  <main class="bg-navy text-white flex-1 py-20 px-6">
+    <div class="max-w-5xl mx-auto">
+      {events.length === 0 ? (
+        <div class="border border-white/10 rounded-2xl p-16 text-center">
+          <p class="font-display text-2xl text-pink/70">No upcoming events — check back soon!</p>
+          <p class="text-white/40 text-sm mt-3 font-body">
+            Follow on{' '}
+            <a
+              href="https://partiful.com"
+              target="_blank"
+              rel="noopener"
+              class="underline hover:text-pink transition-colors"
+            >
+              Partiful
+            </a>
+            {' '}to get notified.
+          </p>
+        </div>
+      ) : (
+        <ul class="space-y-6">
+          {events.map(({ title, date, time, location, description, href }) => (
+            <li class="border border-white/10 rounded-2xl p-8 hover:border-pink/40 transition-colors">
+              <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+                <div>
+                  <h2 class="font-display text-3xl text-pink mb-2">{title}</h2>
+                  <p class="text-sm text-white/60 mb-1">{date} · {time}</p>
+                  <p class="text-sm text-white/60 mb-4">{location}</p>
+                  <p class="text-white/80 text-sm leading-relaxed max-w-lg font-body">{description}</p>
+                </div>
+                {href && (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener"
+                    class="shrink-0 inline-flex items-center font-display text-lg px-7 py-3 bg-pink text-white rounded-full hover:bg-teal transition-colors"
+                  >
+                    RSVP on Partiful →
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

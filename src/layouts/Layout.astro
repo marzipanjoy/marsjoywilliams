@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Infinite Joy Coaching',
+  description = 'Communication and relationship coaching with Mars Joy Williams.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <!--
+      ADOBE FONTS — Piepie is the sitewide font.
+      1. Go to https://fonts.adobe.com/fonts/piepie
+      2. Click "Add to Web Project" and create/select a project
+      3. Replace the placeholder <link> below with your kit URL, e.g.:
+         <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css" />
+      4. In src/styles/global.css, change "Lilita One" to "piepie" in --font-display and --font-piepie
+    -->
+    <!-- <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css" /> -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Lilita One is the Piepie stand-in until Adobe kit is connected -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lilita+One&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html { scroll-behavior: smooth; }
+      * { box-sizing: border-box; }
+    </style>
+  </head>
+  <body class="font-body min-h-screen flex flex-col bg-pink text-navy">
+    <slot />
+  </body>
+</html>

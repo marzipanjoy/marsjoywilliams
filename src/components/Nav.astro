@@ -1,0 +1,69 @@
+---
+const navLinks = [
+  { label: 'Home',       href: '/' },
+  { label: 'About',      href: '/about' },
+  { label: 'Schedule',   href: '/schedule' },
+  { label: 'Blog',       href: '/blog' },
+  { label: 'Events',     href: '/events' },
+  { label: 'Peer Group', href: '/peer-group' },
+];
+
+const currentPath = Astro.url.pathname;
+
+interface Props {
+  dark?: boolean; /* true on pages with photo/dark backgrounds */
+}
+const { dark = false } = Astro.props;
+---
+
+<nav class={`sticky top-0 z-50 ${dark ? 'bg-transparent absolute w-full' : 'bg-pink'}`}>
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="/" class={`font-display text-2xl font-bold leading-none ${dark ? 'text-pink' : 'text-navy'}`}>
+      Infinite Joy Coaching
+    </a>
+
+    <!-- Desktop -->
+    <ul class="hidden md:flex items-center gap-8">
+      {navLinks.map(({ label, href }) => (
+        <li>
+          <a
+            href={href}
+            class={`font-display font-semibold text-lg transition-opacity hover:opacity-60 ${
+              dark ? 'text-pink' : 'text-navy'
+            } ${currentPath === href ? 'underline underline-offset-4' : ''}`}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Mobile -->
+    <button id="menu-toggle" class={`md:hidden p-2 ${dark ? 'text-pink' : 'text-navy'}`} aria-label="Toggle menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-pink border-t border-navy/10">
+    <ul class="flex flex-col px-6 py-4 gap-4">
+      {navLinks.map(({ label, href }) => (
+        <li>
+          <a href={href} class="font-display font-semibold text-2xl text-navy hover:opacity-70 transition-opacity">
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+</script>

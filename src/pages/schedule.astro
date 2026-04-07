@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+/*
+  Set your Calendly username below.
+  Your embed URL will be: https://calendly.com/YOUR_USERNAME
+*/
+const CALENDLY_URL = 'https://calendly.com/marsjoywilliams';
+---
+
+<Layout title="Schedule — Mars Joy Williams">
+  <Nav />
+
+  <main class="bg-pink min-h-screen">
+    <div class="max-w-5xl mx-auto px-6 py-20">
+      <h1 class="font-display text-6xl md:text-7xl text-white mb-4 leading-none">
+        Book a session.
+      </h1>
+      <p class="font-body text-navy/70 text-lg mb-12 max-w-lg">
+        Your first session is completely free — no commitment, just connection.
+        Choose a time below.
+      </p>
+
+      <!-- Calendly inline embed -->
+      <div class="rounded-3xl overflow-hidden shadow-xl bg-white min-h-[700px]">
+        <div
+          class="calendly-inline-widget w-full"
+          data-url={CALENDLY_URL}
+          style="min-width:320px;height:700px;"
+        />
+      </div>
+
+      <p class="mt-6 text-sm text-navy/50 font-body">
+        Prefer to open in a new tab?{' '}
+        <a href={CALENDLY_URL} target="_blank" rel="noopener" class="underline hover:text-navy transition-colors">
+          Open Calendly →
+        </a>
+      </p>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<!-- Calendly widget script -->
+<script is:inline src="https://assets.calendly.com/assets/external/widget.js" async></script>

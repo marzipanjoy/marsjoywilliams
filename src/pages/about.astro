@@ -1,0 +1,88 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const photos = [
+  { src: '/images/img_2258.jpg', rotate: '-rotate-6', z: 'z-10', offset: 'translate-x-4 translate-y-8' },
+  { src: '/images/img_2268.jpg', rotate: 'rotate-3',  z: 'z-20', offset: '-translate-x-4 translate-y-0' },
+  { src: '/images/img_1684.jpg', rotate: '-rotate-2', z: 'z-30', offset: 'translate-x-6 translate-y-16' },
+];
+---
+
+<Layout title="About — Mars Joy Williams">
+  <Nav />
+
+  <main class="bg-pink min-h-screen">
+    <div class="max-w-6xl mx-auto px-6 py-20">
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+
+        <!-- Stacked photo collage -->
+        <div class="relative h-[520px] flex items-center justify-center">
+          {photos.map(({ src, rotate, z, offset }) => (
+            <div class={`absolute w-72 aspect-[3/4] ${rotate} ${z} ${offset} shadow-xl overflow-hidden bg-white`}>
+              <img src={src} alt="Mars Joy Williams" class="w-full h-full object-cover" />
+            </div>
+          ))}
+        </div>
+
+        <!-- Bio -->
+        <div class="pt-4">
+          <h1 class="font-display text-5xl md:text-6xl text-white mb-8 leading-tight">
+            Mars Joy Williams
+          </h1>
+
+          <div class="space-y-5 text-navy text-base leading-relaxed">
+            <p class="bg-sky/50 px-3 py-0.5 rounded inline-block w-full">
+              Hello! I'm a communication and relationship coach with a deep passion for helping
+              people connect authentically with themselves and others. With a background in
+              Dialectical Behavioral Therapy (DBT) and Cognitive Behavioral Therapy (CBT), I blend
+              these therapeutic approaches with strategies from authentic relating and radical
+              honesty to help clients communicate with clarity and build strong, meaningful
+              relationships.
+            </p>
+            <p class="bg-sky/50 px-3 py-0.5 rounded inline-block w-full">
+              I also believe that spirituality is a key component of personal growth, which is why
+              I work with clients to cultivate a deeper connection to both spirit and self. Through
+              practices like circling and deep presence exercises, I guide individuals on their
+              journey toward self-discovery and transformation.
+            </p>
+            <p class="bg-sky/50 px-3 py-0.5 rounded inline-block w-full">
+              As a person who identifies as queer, poly, gender non-conforming, and sex and kink
+              positive, I'm especially excited to work with LGBTQIA+ folx and those in alternative
+              lifestyles and communities.
+            </p>
+            <p class="bg-sky/50 px-3 py-0.5 rounded inline-block w-full">
+              I studied integral psychology at the California Institute for Integrative Studies, and
+              have also worked in diverse fields, including as a data scientist, writing teacher, and
+              park ranger. These varied experiences shape my coaching style, which fosters a holistic
+              approach to personal and relational development.
+            </p>
+            <p class="bg-sky/50 px-3 py-0.5 rounded inline-block w-full">
+              Beyond one-on-one coaching, I host circling groups, DBT peer groups, authentic relating
+              events, and circle singing gatherings, all aimed at building supportive, vibrant
+              communities. I truly believe that every individual has inherent beauty and wisdom to
+              share with the world.
+            </p>
+            <p class="bg-sky/50 px-3 py-0.5 rounded inline-block w-full">
+              My mission as a coach is simple: to help you get in touch with your desires,
+              communicate effectively, build the strong relationships you crave, and express your
+              authentic freedom.
+            </p>
+          </div>
+
+          <div class="mt-10">
+            <a
+              href="/schedule"
+              class="inline-block font-display text-xl bg-navy text-white px-8 py-3 rounded-full hover:bg-teal transition-colors"
+            >
+              Work with me
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

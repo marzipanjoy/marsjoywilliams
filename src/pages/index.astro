@@ -1,17 +1,223 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
 
+const approaches = [
+  {
+    symbol: '☻',
+    title: 'Personalized',
+    body: 'Each coaching session is tailored to your specific interests and goals, whether you prefer skill training, role playing, or empathetic listening.',
+  },
+  {
+    symbol: '❋',
+    title: 'Comprehensive',
+    body: 'From basic training in non-violent communication (NVC) and circling to advanced DBT-based skills, my coaching covers all aspects of communication that forms the foundation of thriving relationships.',
+  },
+  {
+    symbol: '✦',
+    title: 'Adaptive',
+    body: "Coaching sessions evolve as you do. No session will be the same, and my methods will change as your goals grow.",
+  },
+  {
+    symbol: '✿',
+    title: 'Interactive',
+    body: "Learning to communicate effectively is about cultivating deep presence and attunement. I incorporate activities and role playing to give you a safe, nurturing space to practice.",
+  },
+];
+
+const pricing = [
+  {
+    label: '1 coaching session',
+    price: '$50',
+    href: '/schedule',
+    cta: 'Buy single session',
+    featured: false,
+  },
+  {
+    label: '4 coaching sessions package',
+    price: '$180',
+    href: '/schedule',
+    cta: 'Buy package',
+    featured: true,
+    badge: 'Popular',
+  },
+  {
+    label: '8 coaching sessions package',
+    price: '$320',
+    href: '/schedule',
+    cta: 'Buy package',
+    featured: false,
+    badge: 'Best value',
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Infinite Joy Coaching — Mars Joy Williams">
+  <Nav />
+
+  <!-- Hero -->
+  <section class="bg-pink relative overflow-hidden px-6 pt-8 pb-0">
+    <div class="max-w-7xl mx-auto relative">
+
+      <!-- Giant name — behind photo -->
+      <div class="relative select-none pointer-events-none" aria-hidden="true">
+        <p class="font-display text-[18vw] leading-none text-white font-bold tracking-tight">
+          Mars
+        </p>
+        <p class="font-display text-[18vw] leading-none text-white font-bold tracking-tight -mt-4">
+          Joy
+        </p>
+        <p class="font-display text-[18vw] leading-none text-white font-bold tracking-tight -mt-4">
+          Williams
+        </p>
+      </div>
+
+      <!-- Circular photo — overlaid on name -->
+      <div class="absolute top-4 left-1/2 -translate-x-1/4 w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-white shadow-2xl z-10">
+        <img
+          src="/images/mars-0772.jpg"
+          alt="Mars Joy Williams"
+          class="w-full h-full object-cover object-top"
+        />
+      </div>
+
+      <!-- Blob shapes -->
+      <div class="absolute top-48 right-4 md:right-24 z-20 flex flex-col gap-6 items-end">
+        <!-- Yellow star: Community -->
+        <div class="relative w-32 h-32 md:w-40 md:h-40 flex items-center justify-center">
+          <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full" aria-hidden="true">
+            <polygon points="50,5 61,35 95,35 68,57 79,91 50,70 21,91 32,57 5,35 39,35" fill="#f5c842"/>
+          </svg>
+          <span class="relative font-display text-navy text-sm font-bold z-10">Community</span>
+        </div>
+
+        <!-- Teal blob: Joy -->
+        <div class="relative w-28 h-28 md:w-36 md:h-36 flex items-center justify-center ml-8">
+          <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full" aria-hidden="true">
+            <path d="M50,10 Q65,10 75,25 Q90,25 90,40 Q90,55 80,65 Q85,80 70,85 Q60,95 50,90 Q40,95 30,85 Q15,80 20,65 Q10,55 10,40 Q10,25 25,25 Q35,10 50,10Z" fill="#3dbcb8"/>
+          </svg>
+          <span class="relative font-display text-white text-sm font-bold z-10">Joy</span>
+        </div>
+
+        <!-- Coral 4-star: Connection -->
+        <div class="relative w-32 h-32 md:w-40 md:h-40 flex items-center justify-center mr-8">
+          <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full" aria-hidden="true">
+            <path d="M50,5 L58,42 L95,50 L58,58 L50,95 L42,58 L5,50 L42,42 Z" fill="#e05c6e"/>
+          </svg>
+          <span class="relative font-display text-white text-sm font-bold z-10">Connection</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tagline label -->
+    <p class="font-display text-navy text-lg md:text-xl text-center pb-4 mt-2 relative z-10">
+      Communication &amp; Relationship Coaching
+    </p>
+  </section>
+
+  <!-- Marquee strip -->
+  <div class="overflow-hidden bg-navy py-3">
+    <div class="marquee-inner">
+      {Array(10).fill(null).map(() => (
+        <span class="font-display text-xl text-white px-6 whitespace-nowrap">
+          Your trusted communication and relationship coach ✶
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Approach — sky blue section -->
+  <section class="bg-sky py-24 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="font-display text-5xl text-navy mb-2">My approach</h2>
+      <div class="w-12 h-1 bg-pink mb-14 rounded-full" />
+      <div class="grid md:grid-cols-2 gap-8">
+        {approaches.map(({ symbol, title, body }) => (
+          <div class="p-8 bg-white rounded-3xl hover:shadow-lg transition-shadow group">
+            <div class="text-3xl mb-4">{symbol}</div>
+            <h3 class="font-display text-2xl text-navy mb-3 group-hover:text-pink transition-colors">
+              {title}
+            </h3>
+            <p class="text-navy/65 leading-relaxed text-sm font-body">{body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works — navy section -->
+  <section class="bg-navy text-white py-24 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="font-display text-5xl mb-2">How it works</h2>
+      <div class="w-12 h-1 bg-pink mb-14 rounded-full" />
+      <div class="grid md:grid-cols-3 gap-10">
+        <div>
+          <div class="font-display text-pink text-2xl mb-3">01</div>
+          <h3 class="font-display text-2xl mb-2">Free first session</h3>
+          <p class="text-white/60 text-sm leading-relaxed font-body">
+            Your first coaching session is completely free — no commitment, just connection.
+          </p>
+        </div>
+        <div>
+          <div class="font-display text-pink text-2xl mb-3">02</div>
+          <h3 class="font-display text-2xl mb-2">Choose your format</h3>
+          <p class="text-white/60 text-sm leading-relaxed font-body">
+            Pay as you go per session, or save with a 4 or 8 session package.
+          </p>
+        </div>
+        <div>
+          <div class="font-display text-pink text-2xl mb-3">03</div>
+          <h3 class="font-display text-2xl mb-2">Pick a time</h3>
+          <p class="text-white/60 text-sm leading-relaxed font-body">
+            Schedule on Calendly at a date and time that works for you. Payment is due after each session.
+          </p>
+        </div>
+      </div>
+      <div class="mt-12">
+        <a href="/schedule" class="inline-flex font-display text-xl px-8 py-3 bg-pink text-white rounded-full hover:bg-teal transition-colors">
+          Book a free session →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing — pink section -->
+  <section class="bg-pink py-24 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="font-display text-5xl text-white mb-2">My pricing</h2>
+      <div class="w-12 h-1 bg-navy mb-14 rounded-full" />
+      <div class="grid md:grid-cols-3 gap-6">
+        {pricing.map(({ label, price, href, cta, featured, badge }) => (
+          <div class={`relative p-8 rounded-3xl border-2 flex flex-col ${
+            featured
+              ? 'bg-navy text-white border-navy'
+              : 'bg-white text-navy border-white'
+          }`}>
+            {badge && (
+              <span class={`absolute -top-3 left-6 text-xs font-display px-3 py-1 rounded-full ${
+                featured ? 'bg-pink text-white' : 'bg-sky text-navy'
+              }`}>
+                {badge}
+              </span>
+            )}
+            <p class={`text-sm font-body mb-4 ${featured ? 'text-white/70' : 'text-navy/60'}`}>{label}</p>
+            <p class="font-display text-6xl mb-8">{price}</p>
+            <a
+              href={href}
+              class={`mt-auto inline-flex justify-center py-3 rounded-full font-display text-xl transition-colors ${
+                featured
+                  ? 'bg-pink text-white hover:bg-teal'
+                  : 'bg-navy text-white hover:bg-pink'
+              }`}
+            >
+              {cta}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
